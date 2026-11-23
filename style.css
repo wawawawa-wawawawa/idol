@@ -99,6 +99,52 @@ a {
     font-size: 32px;
 }
 
+.site-footer {
+    padding: 38px 20px 24px;
+    border-top: 1px solid #e5e1eb;
+    background: #f2eff7;
+    text-align: center;
+}
+
+.footer-logo {
+    display: inline-block;
+    color: #8177a4;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 28px;
+    letter-spacing: 3px;
+}
+
+.footer-nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    margin: 18px auto;
+}
+
+.footer-nav a {
+    color: #8177a4;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    transition: color 0.25s ease;
+}
+
+.footer-nav a:hover {
+    color: #a59bb9;
+}
+
+.footer-copyright {
+    color: #9992a8;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.footer-copyright {
+    display: block;
+    margin-top: 6px;
+}
+
 
 .hero {
     position: relative;
@@ -339,50 +385,138 @@ a {
 
 
 .member-slider {
-    overflow: hidden;
+    position: relative;
+    isolation: isolate;
     padding: 35px 20px 70px;
-    max-width: 1320px;
+    max-width: 1100px;
     margin: 0 auto;
 }
 
-.member-track {
-    display: grid;
-    width: 100%;
-}
-
-.member-slider .member-card {
-    grid-area: 1 / 1;
-    width: 100%;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-        "photo"
-        "name"
-        "role";
-    align-items: stretch;
-    text-align: left;
-    animation: none;
-    transition: opacity 0.8s ease, visibility 0s linear 0.8s;
-}
-
-.member-slider .member-card:not(.is-active) {
-    opacity: 0;
-    visibility: hidden;
+.member-decorations {
+    position: absolute;
+    inset: 0 -150px -55px;
+    z-index: 0;
     pointer-events: none;
 }
 
+.member-decorations img {
+    position: absolute;
+    width: var(--decoration-size, 120px);
+    height: auto;
+    opacity: 0.55;
+    filter: drop-shadow(0 8px 12px rgba(80, 70, 100, 0.12));
+    animation: memberDecorationFloat 7s ease-in-out infinite;
+    animation-delay: var(--decoration-delay, 0s);
+}
+
+.decoration-mayu {
+    top: 6%;
+    left: 1%;
+    --decoration-angle: -7deg;
+}
+
+.decoration-rei {
+    top: 42%;
+    left: 4%;
+    --decoration-angle: 5deg;
+    --decoration-delay: -2s;
+}
+
+.decoration-nana {
+    top: 10%;
+    right: 3%;
+    --decoration-angle: 6deg;
+    --decoration-delay: -3.5s;
+}
+
+.decoration-sora {
+    top: 52%;
+    right: 1%;
+    --decoration-angle: -5deg;
+    --decoration-delay: -1s;
+}
+
+.decoration-mei {
+    top: 24%;
+    bottom: auto;
+    left: -8px;
+    --decoration-angle: 4deg;
+    --decoration-delay: -4.5s;
+}
+
+@keyframes memberDecorationFloat {
+    0%,
+    100% {
+        transform: translateY(0) rotate(var(--decoration-angle, 0deg));
+    }
+
+    50% {
+        transform: translateY(-8px) rotate(var(--decoration-angle, 0deg));
+    }
+}
+
+.member-track {
+    position: relative;
+    z-index: 1;
+    padding: 36px;
+    background: rgba(255, 255, 255, 0.84);
+    border: 2px solid #d5cfdf;
+    border-radius: 28px;
+}
+
+.member-slider .member-card {
+    display: none;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-areas:
+        "photo name"
+        "photo details";
+    gap: 0 40px;
+    align-items: center;
+    text-align: left;
+    animation: none;
+}
+
 .member-slider .member-card.is-active {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transition-delay: 0s;
+    display: grid;
+    animation: memberCardEnter 0.45s ease both;
+}
+
+.member-slider .member-card.is-active .member-photo {
+    animation: memberPhotoEnter 0.65s ease both;
+}
+
+@keyframes memberCardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes memberPhotoEnter {
+    from {
+        opacity: 0.7;
+        transform: scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
 }
 
 .member-slider .member-photo {
     grid-area: photo;
     width: 100%;
-    height: min(110vw, 430px);
+    max-width: 380px;
+    height: auto;
+    aspect-ratio: 4 / 5;
     overflow: hidden;
+    justify-self: center;
 }
 
 .member-slider .member-photo img {
@@ -392,60 +526,110 @@ a {
     display: block;
 }
 
-.member-slider .member-card {
-    text-align: left;
-    padding-bottom: 25px;
-}
-
 .member-slider .member-card h2 {
     grid-area: name;
-}
-
-.member-slider .member-card p {
-    grid-area: role;
+    align-self: end;
+    margin: 0 0 10px;
+    font-size: clamp(30px, 4vw, 46px);
+    line-height: 1.2;
+    color: #665a7d;
 }
 
 .member-slider .member-details {
-    grid-area: role;
+    grid-area: details;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
     line-height: 1.8;
 }
 
 .member-slider .member-details p {
-    grid-area: auto;
     margin: 0;
+    font-size: 14px;
+}
+
+.member-slider .member-details p:first-child {
+    color: #9388aa;
+    letter-spacing: 1px;
+}
+
+.member-slider .member-details p.member-role {
+    align-self: flex-start;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #f0edf6;
+    color: #8177a4;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.member-slider .member-details p.member-question {
+    margin-top: 10px;
+    color: #8177a4;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.member-selector {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: -32px auto 0;
+}
+
+.member-selector button {
+    width: 82px;
+    height: 82px;
+    padding: 0;
+    overflow: hidden;
+    border: 3px solid white;
+    border-radius: 50%;
+    background: #eeeaf5;
+    box-shadow: 0 2px 8px rgba(80, 70, 100, 0.18);
+    cursor: pointer;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.member-selector button[aria-pressed="true"] {
+    border-color: #8177a4;
+    box-shadow: 0 0 0 4px rgba(129, 119, 164, 0.2), 0 4px 12px rgba(80, 70, 100, 0.2);
+    transform: translateY(-4px);
+}
+
+.member-selector button:hover {
+    transform: translateY(-4px);
+}
+
+.member-selector button:focus-visible {
+    outline: 3px solid #8177a4;
+    outline-offset: 4px;
+}
+
+.member-selector img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 @media (min-width: 768px) {
     .member-slider .member-card {
-        grid-template-columns: minmax(0, 1.3fr) minmax(220px, 0.7fr);
-        grid-template-areas:
-            "photo name"
-            "photo role";
-        column-gap: 6%;
-        align-content: center;
-        min-height: 520px;
-        text-align: left;
-        padding: 0 24px 25px;
+        gap: 0 48px;
+    }
+}
+
+@media (max-width: 1399px) {
+    .member-decorations {
+        inset: 0;
     }
 
-    .member-slider .member-photo {
-        height: 500px;
+    .member-decorations img {
+        --decoration-size: clamp(58px, 9vw, 100px);
+        opacity: 0.28;
     }
-
-    .member-slider .member-card h2 {
-        align-self: end;
-        font-size: 40px;
-        margin-top: 0;
-    }
-
-    .member-slider .member-card p {
-        align-self: stretch;
-        font-size: 15px;
-    }
-
 }
 
 .member-card {
@@ -656,7 +840,7 @@ a {
 
 .goods-grid {
     padding: 40px 20px 70px;
-    max-width: 700px;
+    max-width: 900px;
     margin: auto;
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -679,6 +863,12 @@ a {
     color: #8e83a7;
     font-family: "Cormorant Garamond", serif;
     letter-spacing: 2px;
+}
+
+.goods-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 
@@ -754,6 +944,21 @@ a {
 
 
 @media (min-width: 768px) {
+
+    .music {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+        max-width: 900px;
+    }
+
+    .music-card {
+        margin-bottom: 0;
+    }
+
+    .goods-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
 
     .member-grid {
         grid-template-columns: repeat(3, 1fr);
@@ -1076,27 +1281,6 @@ html {
 
 
 
-.member-card:nth-child(1) {
-    animation-delay: 0.1s;
-}
-
-.member-card:nth-child(2) {
-    animation-delay: 0.2s;
-}
-
-.member-card:nth-child(3) {
-    animation-delay: 0.3s;
-}
-
-.member-card:nth-child(4) {
-    animation-delay: 0.4s;
-}
-
-.member-card:nth-child(5) {
-    animation-delay: 0.5s;
-}
-
-
 .flower {
   animation: floatFlower 3s ease-in-out infinite alternate;
 }
@@ -1142,30 +1326,35 @@ html {
     }
 
     .hero {
-        height: min(66.6667vw, 380px);
-        min-height: 210px;
+        height: min(58vw, 340px);
+        min-height: 190px;
     }
 
     .hero-text {
         width: 100%;
-        padding: 0 16px 10px;
+        padding: 0 14px 8px;
+    }
+
+    .hero .small-title {
+        font-size: 10px;
+        letter-spacing: 2px;
     }
 
     .hero h1 {
-        font-size: 48px;
-        letter-spacing: 4px;
+        font-size: 40px;
+        letter-spacing: 3px;
     }
 
     .hero .concept {
-        margin-top: 18px;
-        font-size: 16px;
-        letter-spacing: 1.5px;
+        margin-top: 12px;
+        font-size: 14px;
+        letter-spacing: 1px;
     }
 
     .hero .bouquet {
-        margin-top: 14px;
-        font-size: 12px;
-        letter-spacing: 2px;
+        margin-top: 10px;
+        font-size: 10px;
+        letter-spacing: 1px;
     }
 
     .page-hero {
@@ -1191,12 +1380,88 @@ html {
         padding: 24px 14px 48px;
     }
 
+    .member-track {
+        padding: 22px 18px 32px;
+        border-radius: 22px;
+    }
+
+    .member-decorations {
+        inset: 0;
+    }
+
+    .member-decorations img {
+        --decoration-size: 56px;
+        opacity: 0.2;
+    }
+
+    .decoration-mayu {
+        top: 3%;
+        left: 0;
+    }
+
+    .decoration-rei {
+        top: 30%;
+        left: 0;
+    }
+
+    .decoration-nana {
+        top: 12%;
+        right: 0;
+    }
+
+    .decoration-sora {
+        top: 40%;
+        right: 0;
+    }
+
+    .decoration-mei {
+        top: 16%;
+        bottom: auto;
+        left: -6px;
+    }
+
+    .member-slider .member-card {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "photo"
+            "name"
+            "details";
+        gap: 0;
+    }
+
     .member-slider .member-photo {
-        height: min(112vw, 390px);
+        max-width: 280px;
     }
 
     .member-slider .member-card h2 {
+        margin: 18px 0 8px;
         font-size: 30px;
+    }
+
+    .member-slider .member-details {
+        gap: 8px;
+    }
+
+    .member-slider .member-details p {
+        font-size: 12px;
+    }
+
+    .member-slider .member-details p.member-role {
+        font-size: 13px;
+    }
+
+    .member-slider .member-details p.member-question {
+        font-size: 14px;
+    }
+
+    .member-selector {
+        gap: 8px;
+        margin-top: -26px;
+    }
+
+    .member-selector button {
+        width: 60px;
+        height: 60px;
     }
 
     .goods-grid {

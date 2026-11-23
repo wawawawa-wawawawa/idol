@@ -36,32 +36,25 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    const memberTrack = document.querySelector(".member-track");
-    const memberCards = memberTrack ? memberTrack.querySelectorAll(".member-card") : [];
+    const memberCards = document.querySelectorAll(".member-card");
+    const memberButtons = document.querySelectorAll(".member-selector [data-member-index]");
 
-    if (memberTrack && memberCards.length > 0) {
-        let currentMember = 0;
-
-        const showMember = (activeIndex) => {
+    memberButtons.forEach((button, selectedIndex) => {
+        button.addEventListener("click", () => {
             memberCards.forEach((card, index) => {
-                const isActive = index === activeIndex;
-                card.classList.toggle("is-active", isActive);
-                card.setAttribute("aria-hidden", String(!isActive));
+                const isSelected = index === selectedIndex;
+                card.classList.toggle("is-active", isSelected);
+                card.setAttribute("aria-hidden", String(!isSelected));
             });
-        };
 
-        showMember(currentMember);
-
-        if (memberCards.length > 1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-            window.setInterval(() => {
-                currentMember = (currentMember + 1) % memberCards.length;
-                showMember(currentMember);
-            }, 4000);
-        }
-    }
+            memberButtons.forEach((memberButton, index) => {
+                memberButton.setAttribute("aria-pressed", String(index === selectedIndex));
+            });
+        });
+    });
 
     const revealItems = document.querySelectorAll(
-        ".section-title, .news-item, .news-list, .member-card, .music-card, .goods-card, .schedule-item, .next-live, .concept-section, .page-hero"
+        ".section-title, .news-item, .news-list, .music-card, .goods-card, .schedule-item, .next-live, .concept-section, .page-hero"
     );
 
     revealItems.forEach((item) => {
