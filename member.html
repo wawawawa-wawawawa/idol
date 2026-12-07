@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="アイドルグループLILACのメンバー紹介ページ。MAYU、REI、NANA、SORA、MEIのプロフィールを紹介します。">
+    <meta name="theme-color" content="#8177a4">
     <title>MEMBER | LILAC</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -11,7 +13,11 @@
 
 <header class="header">
     <a href="index.html" class="logo">LILAC</a>
-    <button class="menu-button" onclick="openMenu()">☰</button>
+    <button class="menu-button" type="button" onclick="openMenu()" aria-label="メニューを開く">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
 </header>
 
 <div class="menu" id="menu">
@@ -35,18 +41,18 @@
    
 <main class="member-slider" aria-label="メンバー紹介">
     <div class="member-decorations" aria-hidden="true">
-        <img class="decoration-mayu" src="images/mayu2.png" alt="">
-        <img class="decoration-rei" src="images/rei2.png" alt="">
-        <img class="decoration-nana" src="images/nana2.png" alt="">
-        <img class="decoration-sora" src="images/sora2.png" alt="">
-        <img class="decoration-mei" src="images/mei2.png" alt="">
+        <img class="decoration-mayu" src="images/mayu2.png" alt="" width="315" height="1019" loading="lazy" decoding="async">
+        <img class="decoration-rei" src="images/rei2.png" alt="" width="279" height="1024" loading="lazy" decoding="async">
+        <img class="decoration-nana" src="images/nana2.png" alt="" width="283" height="1024" loading="lazy" decoding="async">
+        <img class="decoration-sora" src="images/sora2.png" alt="" width="282" height="1024" loading="lazy" decoding="async">
+        <img class="decoration-mei" src="images/mei2.png" alt="" width="292" height="1024" loading="lazy" decoding="async">
     </div>
 
     <div class="member-track">
 
-    <article class="member-card pink is-active" aria-hidden="false">
+    <article class="member-card pink" aria-hidden="true" tabindex="-1">
         <div class="member-photo">
-            <img src="images/mayu.png" alt="MAYU">
+            <img src="images/mayu.png" alt="MAYU" width="302" height="441" loading="lazy" decoding="async">
         </div>
         <h2>MAYU</h2>
         <div class="member-details">
@@ -60,9 +66,9 @@
     </article>
 
 
-    <article class="member-card lilac" aria-hidden="true">
+    <article class="member-card lilac" aria-hidden="true" tabindex="-1">
         <div class="member-photo">
-            <img src="images/rei.png" alt="REI">
+            <img src="images/rei.png" alt="REI" width="303" height="442" loading="lazy" decoding="async">
         </div>
         <h2>REI</h2>
         <div class="member-details">
@@ -77,9 +83,9 @@
     </article>
 
 
-    <article class="member-card white" aria-hidden="true">
+    <article class="member-card white" aria-hidden="true" tabindex="-1">
         <div class="member-photo">
-            <img src="images/nana.png" alt="NANA">
+            <img src="images/nana.png" alt="NANA" width="299" height="443" loading="lazy" decoding="async">
         </div>
         <h2>NANA</h2>
         <div class="member-details">
@@ -94,9 +100,9 @@
     </article>
 
 
-    <article class="member-card blue" aria-hidden="true">
+    <article class="member-card blue" aria-hidden="true" tabindex="-1">
         <div class="member-photo">
-            <img src="images/sora.png" alt="SORA">
+            <img src="images/sora.png" alt="SORA" width="302" height="441" loading="lazy" decoding="async">
         </div>
         <h2>SORA</h2>
         <div class="member-details">
@@ -110,9 +116,9 @@
     </article>
 
 
-    <article class="member-card yellow" aria-hidden="true">
+    <article class="member-card yellow" aria-hidden="true" tabindex="-1">
         <div class="member-photo">
-            <img src="images/mei.png" alt="MEI">
+            <img src="images/mei.png" alt="MEI" width="303" height="445" loading="lazy" decoding="async">
         </div>
         <h2>MEI</h2>
         <div class="member-details">
@@ -128,23 +134,15 @@
 
     </div>
 
-    <nav class="member-selector" aria-label="メンバーを選択">
-        <button type="button" data-member-index="0" aria-label="MAYUを表示" aria-pressed="true">
-            <img src="images/mayu.png" alt="">
-        </button>
-        <button type="button" data-member-index="1" aria-label="REIを表示" aria-pressed="false">
-            <img src="images/rei.png" alt="">
-        </button>
-        <button type="button" data-member-index="2" aria-label="NANAを表示" aria-pressed="false">
-            <img src="images/nana.png" alt="">
-        </button>
-        <button type="button" data-member-index="3" aria-label="SORAを表示" aria-pressed="false">
-            <img src="images/sora.png" alt="">
-        </button>
-        <button type="button" data-member-index="4" aria-label="MEIを表示" aria-pressed="false">
-            <img src="images/mei.png" alt="">
-        </button>
-    </nav>
+    <div class="member-flower-viewport">
+        <nav class="member-selector" aria-label="メンバーを選択">
+            <button type="button" data-member-index="0" aria-label="MAYUを表示" aria-pressed="false"></button>
+            <button type="button" data-member-index="1" aria-label="REIを表示" aria-pressed="false"></button>
+            <button type="button" data-member-index="2" aria-label="NANAを表示" aria-pressed="false"></button>
+            <button type="button" data-member-index="3" aria-label="SORAを表示" aria-pressed="false"></button>
+            <button type="button" data-member-index="4" aria-label="MEIを表示" aria-pressed="false"></button>
+        </nav>
+    </div>
 </main>
 
 <footer class="site-footer">

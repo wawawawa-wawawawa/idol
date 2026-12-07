@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="アイドルグループLILACの公式ウェブサイト。楽曲、メンバー、お知らせを紹介します。">
+    <meta name="theme-color" content="#8177a4">
     <title>LILAC Official Website</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -12,7 +14,11 @@
 <header class="header">
     <a href="index.html" class="logo">LILAC</a>
 
-    <button class="menu-button" onclick="openMenu()">☰</button>
+    <button class="menu-button" type="button" onclick="openMenu()" aria-label="メニューを開く">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
 </header>
 
 <div class="menu" id="menu">
@@ -33,7 +39,10 @@
 
 <section class="hero">
 
-    <img src="images/group.png" alt="LILAC メンバー集合写真">
+    <picture>
+        <source srcset="images/group.avif" type="image/avif">
+        <img src="images/group.png" alt="LILAC メンバー集合写真" width="1536" height="1024" fetchpriority="high">
+    </picture>
 
     <div class="hero-text">
         <p class="small-title">LILAC OFFICIAL WEBSITE</p>
@@ -50,7 +59,86 @@
 </section>
 
 
-<section class="section">
+<section class="top-music section">
+    <div class="section-title">
+        <p>MUSIC</p>
+        <h2>最近の楽曲</h2>
+    </div>
+
+    <div class="top-music-grid">
+        <article class="music-card">
+            <div class="jacket">
+                <img src="images/music2.jpg" alt="LILACのジャケット写真" width="1024" height="1024" loading="lazy" decoding="async">
+            </div>
+            <p class="release">1st SINGLE</p>
+            <h2>「LILAC」</h2>
+            <p>2026.04.12 RELEASE</p>
+        </article>
+
+        <article class="music-card">
+            <div class="jacket">
+                <img src="images/music.jpg" alt="BLOOMのジャケット写真" width="1028" height="1024" loading="lazy" decoding="async">
+            </div>
+            <p class="release">DIGITAL SINGLE</p>
+            <h2>「BLOOM」</h2>
+            <p>COMING SOON</p>
+        </article>
+    </div>
+
+    <a href="music.html" class="more-button">MUSICを見る →</a>
+</section>
+
+
+<section class="top-members concept-section">
+    <p class="small-title">MEMBER</p>
+    <h2>メンバー</h2>
+
+    <div class="top-member-grid">
+        <a href="member.html" class="top-member">
+            <img src="images/mayu.png" alt="MAYU" width="302" height="441" loading="lazy" decoding="async">
+            <span>MAYU</span>
+        </a>
+        <a href="member.html" class="top-member">
+            <img src="images/rei.png" alt="REI" width="303" height="442" loading="lazy" decoding="async">
+            <span>REI</span>
+        </a>
+        <a href="member.html" class="top-member">
+            <img src="images/nana.png" alt="NANA" width="299" height="443" loading="lazy" decoding="async">
+            <span>NANA</span>
+        </a>
+        <a href="member.html" class="top-member">
+            <img src="images/sora.png" alt="SORA" width="302" height="441" loading="lazy" decoding="async">
+            <span>SORA</span>
+        </a>
+        <a href="member.html" class="top-member">
+            <img src="images/mei.png" alt="MEI" width="303" height="445" loading="lazy" decoding="async">
+            <span>MEI</span>
+        </a>
+    </div>
+
+    <a href="member.html" class="more-button">MEMBERを見る →</a>
+</section>
+
+
+<section class="concept-section concept-copy">
+    <p class="small-title">CONCEPT</p>
+
+    <h2>5つの個性が重なりひとつの花束になる。</h2>
+
+    <p>
+        私たちは、同じ色じゃない。<br>
+        5人それぞれの個性を持ち、<br>
+        ひとつの花束になる。<br>
+        「LILAC」という名前には、ライラックの花のように、<br>
+        可憐でありながら記憶に残る存在になってほしいという意味が込められています。
+    </p>
+
+    <div class="flower">✿</div>
+</section>
+
+
+<section class="section news-section">
+    <div class="news-inner">
     <div class="section-title">
         <p>NEWS</p>
         <h2>お知らせ</h2>
@@ -75,27 +163,8 @@
     </article>
 
     <a href="news.html" class="more-button">NEWSを見る →</a>
+    </div>
 </section>
-
-
-<section class="concept-section">
-
-    <p class="small-title">CONCEPT</p>
-
-    <h2>5つの個性が重なりひとつの花束になる。</h2>
-
-    <p>
-        私たちは、同じ色じゃない。<br>
-        5人それぞれの個性を持ち、<br>
-        ひとつの花束になる。<br>
-        「LILAC」という名前には、ライラックの花のように、<br>
-        可憐でありながら記憶に残る存在になってほしいという意味が込められています。
-    </p>
-
-    <div class="flower">✿</div>
-
-</section>
-
 </main>
 
 <footer class="site-footer">
