@@ -6,23 +6,25 @@
     <meta name="description" content="アイドルグループLILACの公式ウェブサイト。楽曲、メンバー、お知らせを紹介します。">
     <meta name="theme-color" content="#8177a4">
     <title>LILAC Official Website</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=member-circle-2">
 </head>
 
 <body>
 
+<a class="skip-link" href="#main-content">本文へスキップ</a>
+
 <header class="header">
     <a href="index.html" class="logo">LILAC</a>
 
-    <button class="menu-button" type="button" onclick="openMenu()" aria-label="メニューを開く">
+    <button class="menu-button" type="button" onclick="openMenu()" aria-label="メニューを開く" aria-controls="menu" aria-expanded="false">
         <span></span>
         <span></span>
         <span></span>
     </button>
 </header>
 
-<div class="menu" id="menu">
-    <button class="close" onclick="closeMenu()">×</button>
+<div class="menu" id="menu" aria-hidden="true">
+    <button class="close" type="button" onclick="closeMenu()" aria-label="メニューを閉じる">×</button>
 
     <a href="index.html">TOP</a>
     <a href="member.html">MEMBER</a>
@@ -35,12 +37,11 @@
 </div>
 
 
-<main>
+<main id="main-content">
 
 <section class="hero">
 
     <picture>
-        <source srcset="images/group.avif" type="image/avif">
         <img src="images/group.png" alt="LILAC メンバー集合写真" width="1536" height="1024" fetchpriority="high">
     </picture>
 

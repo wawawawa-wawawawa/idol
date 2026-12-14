@@ -1,16 +1,38 @@
 function openMenu() {
     const menu = document.getElementById("menu");
-    if (menu) menu.classList.add("active");
+    if (!menu) return;
+
+    menu.classList.add("active");
+    menu.setAttribute("aria-hidden", "false");
+    document.body.classList.add("menu-open");
+
+    const menuButton = document.querySelector(".menu-button");
+    menuButton?.setAttribute("aria-expanded", "true");
+    menu.querySelector(".close")?.focus();
 }
 
 function closeMenu() {
     const menu = document.getElementById("menu");
-    if (menu) menu.classList.remove("active");
+    if (!menu) return;
+
+    menu.classList.remove("active");
+    menu.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("menu-open");
+
+    const menuButton = document.querySelector(".menu-button");
+    menuButton?.setAttribute("aria-expanded", "false");
 }
 
 document.addEventListener("DOMContentLoaded", () => {
     const menu = document.getElementById("menu");
     const menuLinks = menu ? menu.querySelectorAll("a") : [];
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && menu?.classList.contains("active")) {
+            closeMenu();
+            document.querySelector(".menu-button")?.focus();
+        }
+    });
 
     menuLinks.forEach((link) => {
         link.addEventListener("click", closeMenu);
@@ -67,10 +89,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const selectedCard = memberCards[selectedIndex];
             selectedCard?.focus({ preventScroll: true });
-            selectedCard?.scrollIntoView({
-                behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-                block: "start",
-            });
         });
     });
 

@@ -6,22 +6,24 @@
     <meta name="description" content="アイドルグループLILACのメンバー紹介ページ。MAYU、REI、NANA、SORA、MEIのプロフィールを紹介します。">
     <meta name="theme-color" content="#8177a4">
     <title>MEMBER | LILAC</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=lavender-showcase-1">
 </head>
 
 <body class="member-page">
 
+<a class="skip-link" href="#main-content">本文へスキップ</a>
+
 <header class="header">
     <a href="index.html" class="logo">LILAC</a>
-    <button class="menu-button" type="button" onclick="openMenu()" aria-label="メニューを開く">
+    <button class="menu-button" type="button" onclick="openMenu()" aria-label="メニューを開く" aria-controls="menu" aria-expanded="false">
         <span></span>
         <span></span>
         <span></span>
     </button>
 </header>
 
-<div class="menu" id="menu">
-    <button class="close" onclick="closeMenu()">×</button>
+<div class="menu" id="menu" aria-hidden="true">
+    <button class="close" type="button" onclick="closeMenu()" aria-label="メニューを閉じる">×</button>
     <a href="index.html">TOP</a>
     <a href="member.html">MEMBER</a>
     <a href="music.html">MUSIC</a>
@@ -39,108 +41,81 @@
 
 
    
-<main class="member-slider" aria-label="メンバー紹介">
-    <div class="member-decorations" aria-hidden="true">
-        <img class="decoration-mayu" src="images/mayu2.png" alt="" width="315" height="1019" loading="lazy" decoding="async">
-        <img class="decoration-rei" src="images/rei2.png" alt="" width="279" height="1024" loading="lazy" decoding="async">
-        <img class="decoration-nana" src="images/nana2.png" alt="" width="283" height="1024" loading="lazy" decoding="async">
-        <img class="decoration-sora" src="images/sora2.png" alt="" width="282" height="1024" loading="lazy" decoding="async">
-        <img class="decoration-mei" src="images/mei2.png" alt="" width="292" height="1024" loading="lazy" decoding="async">
-    </div>
+<main id="main-content" class="member-showcase" aria-label="メンバー紹介">
+    <div class="member-showcase-inner">
+        <div class="member-track">
+            <article class="member-card pink is-active" aria-hidden="false" tabindex="-1" data-member-color="pink">
+                <div class="member-flower-photo">
+                    <div class="flower-petals" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                    <img src="images/mayu.png" alt="MAYU" width="302" height="441" loading="eager" decoding="async">
+                </div>
+                <div class="member-profile">
+                    <h2>MAYU</h2>
+                    <p class="member-role">Center / Vocal</p>
+                    <dl>
+                        <div><dt>Birthday</dt><dd>5.12</dd></div>
+                        <div><dt>Hometown</dt><dd>Fukuoka</dd></div>
+                    </dl>
+                    <p class="member-message">いつも笑顔で、<br>みんなに幸せを届けます♡</p>
+                    <span class="member-signature">Mayu</span>
+                </div>
+            </article>
 
-    <div class="member-track">
+            <article class="member-card lilac" aria-hidden="true" tabindex="-1" data-member-color="lilac">
+                <div class="member-flower-photo">
+                    <div class="flower-petals" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                    <img src="images/rei.png" alt="REI" width="303" height="442" loading="lazy" decoding="async">
+                </div>
+                <div class="member-profile">
+                    <h2>REI</h2><p class="member-role">Dance / Performance</p>
+                    <dl><div><dt>Birthday</dt><dd>8.23</dd></div><div><dt>Hometown</dt><dd>Tokyo</dd></div></dl>
+                    <p class="member-message">静かな情熱で、<br>伝わるステージを作ります。</p><span class="member-signature">Rei</span>
+                </div>
+            </article>
 
-    <article class="member-card pink" aria-hidden="true" tabindex="-1">
-        <div class="member-photo">
-            <img src="images/mayu.png" alt="MAYU" width="302" height="441" loading="lazy" decoding="async">
+            <article class="member-card white" aria-hidden="true" tabindex="-1" data-member-color="white">
+                <div class="member-flower-photo">
+                    <div class="flower-petals" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                    <img src="images/nana.png" alt="NANA" width="299" height="443" loading="lazy" decoding="async">
+                </div>
+                <div class="member-profile">
+                    <h2>NANA</h2><p class="member-role">Vocal</p>
+                    <dl><div><dt>Birthday</dt><dd>11.4</dd></div><div><dt>Hometown</dt><dd>Kyoto</dd></div></dl>
+                    <p class="member-message">歌声で、みんなの<br>心にそっと寄り添います。</p><span class="member-signature">Nana</span>
+                </div>
+            </article>
+
+            <article class="member-card blue" aria-hidden="true" tabindex="-1" data-member-color="blue">
+                <div class="member-flower-photo">
+                    <div class="flower-petals" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                    <img src="images/sora.png" alt="SORA" width="302" height="441" loading="lazy" decoding="async">
+                </div>
+                <div class="member-profile">
+                    <h2>SORA</h2><p class="member-role">Vocal / Dance</p>
+                    <dl><div><dt>Birthday</dt><dd>3.18</dd></div><div><dt>Hometown</dt><dd>Fukuoka</dd></div></dl>
+                    <p class="member-message">青い風と音楽を乗せて、<br>毎日に光を届けます！</p><span class="member-signature">Sora</span>
+                </div>
+            </article>
+
+            <article class="member-card yellow" aria-hidden="true" tabindex="-1" data-member-color="yellow">
+                <div class="member-flower-photo">
+                    <div class="flower-petals" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                    <img src="images/mei.png" alt="MEI" width="303" height="445" loading="lazy" decoding="async">
+                </div>
+                <div class="member-profile">
+                    <h2>MEI</h2><p class="member-role">Rap / Mood maker</p>
+                    <dl><div><dt>Birthday</dt><dd>7.7</dd></div><div><dt>Hometown</dt><dd>Osaka</dd></div></dl>
+                    <p class="member-message">みんなを笑顔にする、<br>ムードメーカーです♡</p><span class="member-signature">Mei</span>
+                </div>
+            </article>
         </div>
-        <h2>MAYU</h2>
-        <div class="member-details">
-            <p class="member-role">Center / Vocal</p>
-            <p>MAYUです！</p>
-            <p>歌とパフォーマンスで、LILACの魅力を届けることを大切にしています。</p>
-            <p>メンバーと一緒に、心に残るステージを作れるよう頑張ります！</p>
-            <p class="member-question">Q. LILACで届けたいものは？</p>
-            <p>5人それぞれの個性が重なり合う、LILACらしさです！</p>
-        </div>
-    </article>
 
-
-    <article class="member-card lilac" aria-hidden="true" tabindex="-1">
-        <div class="member-photo">
-            <img src="images/rei.png" alt="REI" width="303" height="442" loading="lazy" decoding="async">
-        </div>
-        <h2>REI</h2>
-        <div class="member-details">
-            <p class="member-role">Dance / Performance</p>
-            <p>REIです。</p>
-            <p>香水や映画が好きで、夜にひとりで散歩する時間もお気に入り。</p>
-            <p>普段は落ち着いていると言われますが、好きなことの話になると、つい夢中になってしまいます。</p>
-            <p>ステージでは、言葉だけでは伝えきれない感情をダンスや表情で届けたいです。</p>
-            <p class="member-question">Q. 自分をひとことで表すなら？</p>
-            <p>静かな情熱。好きなことにはとことん夢中です。</p>
-        </div>
-    </article>
-
-
-    <article class="member-card white" aria-hidden="true" tabindex="-1">
-        <div class="member-photo">
-            <img src="images/nana.png" alt="NANA" width="299" height="443" loading="lazy" decoding="async">
-        </div>
-        <h2>NANA</h2>
-        <div class="member-details">
-            <p class="member-role">Vocal</p>
-            <p>こんにちは、NANAです。</p>
-            <p>紅茶を飲みながら本を読んだり、美術館を巡ったりする時間が好きです。</p>
-            <p>メンバーからはお姉さんのようだと言われることが多く、みんなの話を聞くのも好きです。</p>
-            <p>歌声を通して、聴いてくれる人の心にそっと寄り添えたら嬉しいです。</p>
-            <p class="member-question">Q. いつか挑戦してみたいことは？</p>
-            <p>ピアノの弾き語りを披露してみたいです！</p>
-        </div>
-    </article>
-
-
-    <article class="member-card blue" aria-hidden="true" tabindex="-1">
-        <div class="member-photo">
-            <img src="images/sora.png" alt="SORA" width="302" height="441" loading="lazy" decoding="async">
-        </div>
-        <h2>SORA</h2>
-        <div class="member-details">
-            <p class="member-role">Vocal / Dance</p>
-            <p>SORAです！</p>
-            <p>海や音楽、青いものが大好きです。しっかりしてそうと言われることもありますが、実は少し抜けているところもあります（笑）。</p>
-            <p>歌もダンスも全力で、LILACの音楽が誰かの毎日を少し明るくできるように頑張ります！</p>
-            <p class="member-question">Q. メンバーに意外だと言われることは？</p>
-            <p>実は料理が好きなところ！</p>
-        </div>
-    </article>
-
-
-    <article class="member-card yellow" aria-hidden="true" tabindex="-1">
-        <div class="member-photo">
-            <img src="images/mei.png" alt="MEI" width="303" height="445" loading="lazy" decoding="async">
-        </div>
-        <h2>MEI</h2>
-        <div class="member-details">
-            <p class="member-role">Rap / Mood maker</p>
-            <p>やっほー！MEIです♡</p>
-            <p>甘いものとお買い物、猫が大好き！メンバーといるとずっと笑っている気がします。人を笑わせることも好きで、よくモノマネをしています（笑）。</p>
-            <p>歌もダンスも全力で、LILACの音楽が誰かの毎日を少し明るくできるように頑張ります！</p>
-            <p>ラップではいつもと少し違う一面を見せられるように頑張っています。みんなと楽しい時間をいっぱい作りたいです！</p>
-            <p class="member-question">Q. LILACでの自分の役割は？</p>
-            <p>みんなを笑顔にするムードメーカー！</p>
-        </div>
-    </article>
-
-    </div>
-
-    <div class="member-flower-viewport">
         <nav class="member-selector" aria-label="メンバーを選択">
-            <button type="button" data-member-index="0" aria-label="MAYUを表示" aria-pressed="false"></button>
-            <button type="button" data-member-index="1" aria-label="REIを表示" aria-pressed="false"></button>
-            <button type="button" data-member-index="2" aria-label="NANAを表示" aria-pressed="false"></button>
-            <button type="button" data-member-index="3" aria-label="SORAを表示" aria-pressed="false"></button>
-            <button type="button" data-member-index="4" aria-label="MEIを表示" aria-pressed="false"></button>
+            <button type="button" data-member-index="0" aria-label="MAYUを表示" aria-pressed="true"><span><img src="images/mayu.png" alt="" width="302" height="441"></span><strong>MAYU</strong></button>
+            <button type="button" data-member-index="1" aria-label="REIを表示" aria-pressed="false"><span><img src="images/rei.png" alt="" width="303" height="442"></span><strong>REI</strong></button>
+            <button type="button" data-member-index="2" aria-label="NANAを表示" aria-pressed="false"><span><img src="images/nana.png" alt="" width="299" height="443"></span><strong>NANA</strong></button>
+            <button type="button" data-member-index="3" aria-label="SORAを表示" aria-pressed="false"><span><img src="images/sora.png" alt="" width="302" height="441"></span><strong>SORA</strong></button>
+            <button type="button" data-member-index="4" aria-label="MEIを表示" aria-pressed="false"><span><img src="images/mei.png" alt="" width="303" height="445"></span><strong>MEI</strong></button>
         </nav>
     </div>
 </main>

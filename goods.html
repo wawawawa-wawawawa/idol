@@ -11,13 +11,17 @@
 
 <body>
 
+<a class="skip-link" href="#main-content">本文へスキップ</a>
+
 <header class="header">
     <a href="index.html" class="logo">LILAC</a>
-    <button class="menu-button" onclick="openMenu()">☰</button>
+    <button class="menu-button" type="button" onclick="openMenu()" aria-label="メニューを開く" aria-controls="menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
 </header>
 
-<div class="menu" id="menu">
-    <button class="close" onclick="closeMenu()">×</button>
+<div class="menu" id="menu" aria-hidden="true">
+    <button class="close" type="button" onclick="closeMenu()" aria-label="メニューを閉じる">×</button>
     <a href="index.html">TOP</a>
     <a href="member.html">MEMBER</a>
     <a href="music.html">MUSIC</a>
@@ -34,7 +38,7 @@
 </section>
 
 
-<main class="goods-grid">
+<main id="main-content" class="goods-grid">
 
     <article class="goods-card">
         <div class="goods-image">
