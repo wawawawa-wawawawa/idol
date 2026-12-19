@@ -153,7 +153,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         scrollProgress.style.transform = `scaleX(${progress})`;
 
-        if (heroImage) {
+        if (heroImage && !reducedMotion.matches) {
             const heroOffset = Math.min(window.scrollY * 0.12, 55);
             heroImage.style.setProperty("--hero-parallax", `${heroOffset}px`);
         }
