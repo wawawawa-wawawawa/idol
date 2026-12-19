@@ -144,6 +144,7 @@ document.addEventListener("DOMContentLoaded", () => {
     scrollProgress.setAttribute("aria-hidden", "true");
     document.body.prepend(scrollProgress);
 
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const heroImage = document.querySelector(".hero > picture img");
     let scrollFrame = null;
 
@@ -168,8 +169,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }, { passive: true });
 
     updateScrollEffects();
-
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     if (!reducedMotion.matches) {
         document.querySelectorAll(".top-members, .concept-copy, .news-section").forEach((section) => {
