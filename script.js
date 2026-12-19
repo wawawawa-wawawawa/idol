@@ -96,7 +96,14 @@ document.addEventListener("DOMContentLoaded", () => {
         ".section-title, .news-item, .news-list, .music-card, .goods-card, .schedule-item, .next-live, .concept-section, .page-hero"
     );
 
+    const revealOrder = new Map();
+
     revealItems.forEach((item) => {
+        const parent = item.parentElement;
+        const order = revealOrder.get(parent) || 0;
+
+        item.style.setProperty("--reveal-delay", `${Math.min(order, 4) * 90}ms`);
+        revealOrder.set(parent, order + 1);
         item.classList.add("reveal");
     });
 
@@ -130,6 +137,37 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
     sections.forEach((section) => sectionObserver.observe(section));
+
+    // スクロール位置を細いラインで表示
+    const scrollProgress = document.createElement("div");
+    scrollProgress.className = "scroll-progress";
+    scrollProgress.setAttribute("aria-hidden", "true");
+    document.body.prepend(scrollProgress);
+
+    const heroImage = document.querySelector(".hero > picture img");
+    let scrollFrame = null;
+
+    function updateScrollEffects() {
+        const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0;
+
+        scrollProgress.style.transform = `scaleX(${progress})`;
+
+        if (heroImage) {
+            const heroOffset = Math.min(window.scrollY * 0.12, 55);
+            heroImage.style.setProperty("--hero-parallax", `${heroOffset}px`);
+        }
+
+        scrollFrame = null;
+    }
+
+    window.addEventListener("scroll", () => {
+        if (scrollFrame === null) {
+            scrollFrame = window.requestAnimationFrame(updateScrollEffects);
+        }
+    }, { passive: true });
+
+    updateScrollEffects();
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
