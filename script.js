@@ -38,6 +38,57 @@ document.addEventListener("DOMContentLoaded", () => {
         link.addEventListener("click", closeMenu);
     });
 
+    const goodsDialog = document.getElementById("goods-dialog");
+
+    if (goodsDialog instanceof HTMLDialogElement) {
+        const dialogImage = goodsDialog.querySelector(".goods-dialog-image");
+        const dialogTitle = goodsDialog.querySelector("#goods-dialog-title");
+        const dialogPrice = goodsDialog.querySelector(".goods-dialog-price");
+        const dialogDescription = goodsDialog.querySelector(".goods-dialog-description");
+        const closeButton = goodsDialog.querySelector(".goods-dialog-close");
+
+        document.querySelectorAll(".goods-open").forEach((button) => {
+            button.addEventListener("click", () => {
+                const sourceImage = button.querySelector("img");
+                const { goodsName, goodsPrice, goodsDescription } = button.dataset;
+
+                if (
+                    !(dialogImage instanceof HTMLImageElement) ||
+                    !dialogTitle ||
+                    !dialogPrice ||
+                    !dialogDescription ||
+                    !sourceImage ||
+                    !goodsName ||
+                    !goodsPrice ||
+                    !goodsDescription
+                ) {
+                    console.error("商品詳細を表示するための情報が不足しています。");
+                    return;
+                }
+
+                dialogImage.src = sourceImage.currentSrc || sourceImage.src;
+                dialogTitle.textContent = goodsName;
+                dialogPrice.textContent = goodsPrice;
+                dialogDescription.textContent = goodsDescription;
+                goodsDialog.showModal();
+                closeButton?.focus();
+            });
+        });
+
+        closeButton?.addEventListener("click", () => goodsDialog.close());
+        goodsDialog.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") {
+                event.preventDefault();
+                goodsDialog.close();
+            }
+        });
+        goodsDialog.addEventListener("click", (event) => {
+            if (event.target === goodsDialog) {
+                goodsDialog.close();
+            }
+        });
+    }
+
     const categoryButtons = document.querySelectorAll(".categories [data-category]");
     const newsItems = document.querySelectorAll(".news-list[data-category]");
 
@@ -92,6 +143,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
+    const isMobileViewport = window.matchMedia("(max-width: 767px)").matches;
     const revealItems = document.querySelectorAll(
         ".section-title, .news-item, .news-list, .music-card, .goods-card, .schedule-item, .next-live, .concept-section, .page-hero"
     );
@@ -109,7 +161,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             });
         },
-        { threshold: 0.15 }
+        {
+            threshold: isMobileViewport ? 0.08 : 0.15,
+            rootMargin: isMobileViewport ? "0px 0px -5% 0px" : "0px"
+        }
     );
 
     revealItems.forEach((item) => observer.observe(item));
@@ -126,7 +181,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 entry.target.classList.toggle("is-in-view", entry.isIntersecting);
             });
         },
-        { threshold: 0.35, rootMargin: "-64px 0px -10% 0px" }
+        {
+            threshold: isMobileViewport ? 0.12 : 0.35,
+            rootMargin: isMobileViewport ? "-32px 0px -5% 0px" : "-64px 0px -10% 0px"
+        }
     );
 
     sections.forEach((section) => sectionObserver.observe(section));

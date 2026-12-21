@@ -1321,6 +1321,28 @@ body.menu-open {
     padding-bottom: 15px;
 }
 
+.goods-grid .goods-card {
+    padding-bottom: 0;
+}
+
+.goods-open {
+    display: block;
+    width: 100%;
+    padding: 0 0 15px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.goods-open:focus-visible {
+    outline: 3px solid #8177a4;
+    outline-offset: 3px;
+    border-radius: 8px;
+}
+
 
 .goods-image {
     aspect-ratio: 1;
@@ -1333,10 +1355,117 @@ body.menu-open {
     letter-spacing: 2px;
 }
 
+.goods-open .goods-image {
+    display: block;
+}
+
 .goods-image img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+}
+
+.goods-name {
+    display: block;
+    margin: 8px 10px 0;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.goods-price {
+    display: block;
+    margin-left: 10px;
+    color: #999;
+    font-family: "Cormorant Garamond", serif;
+}
+
+.goods-dialog {
+    position: fixed;
+    width: min(560px, calc(100vw - 32px));
+    max-height: calc(100vh - 32px);
+    margin: auto;
+    padding: 26px;
+    overflow-y: auto;
+    border: 1px solid #e8e3f0;
+    border-radius: 14px;
+    background: #fff;
+    color: #626275;
+    box-shadow: 0 18px 48px rgba(67, 55, 88, 0.18);
+}
+
+.goods-dialog[open] {
+    animation: goodsDialogEnter 0.25s ease both;
+}
+
+.goods-dialog::backdrop {
+    background: rgba(57, 50, 72, 0.48);
+    backdrop-filter: blur(3px);
+}
+
+.goods-dialog-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: 20px;
+}
+
+.goods-dialog-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 8px;
+    object-fit: contain;
+}
+
+.goods-dialog-copy h2 {
+    margin: 0 0 8px;
+    color: #8177a4;
+    font-size: 22px;
+    font-weight: 400;
+}
+
+.goods-dialog-price {
+    margin: 0 0 12px;
+    color: #9185aa;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 17px;
+}
+
+.goods-dialog-description {
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.goods-dialog-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: #f2eff7;
+    color: #8177a4;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.goods-dialog-close:focus-visible {
+    outline: 3px solid #8177a4;
+    outline-offset: 2px;
+}
+
+@keyframes goodsDialogEnter {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
 
@@ -1358,6 +1487,31 @@ body.menu-open {
     max-width: 700px;
     margin: auto;
     padding: 35px 20px 70px;
+}
+
+.about {
+    max-width: 700px;
+    margin: auto;
+    padding: 40px 20px 70px;
+}
+
+.about-content {
+    padding: 28px;
+    border: 1px solid #e8e3f0;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.about-content h2 {
+    margin-bottom: 14px;
+    color: #8177a4;
+    font-size: 19px;
+    font-weight: 400;
+}
+
+.about-content p {
+    margin-top: 12px;
+    font-size: 14px;
 }
 
 
@@ -2290,17 +2444,45 @@ html {
 
     .goods-grid {
         padding: 26px 12px 42px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 10px;
     }
 
-    .goods-card h2 {
+    .goods-grid .goods-card {
+        --goods-start: 12px;
+    }
+
+    .goods-grid .goods-card:nth-child(odd) {
+        --goods-start: -12px;
+    }
+
+    .goods-grid .goods-name {
         margin: 8px 7px 0;
         font-size: 12px;
     }
 
-    .goods-card p {
+    .goods-grid .goods-price {
         margin-left: 7px;
         font-size: 13px;
+    }
+
+    .goods-dialog {
+        padding: 44px 18px 20px;
+    }
+
+    .goods-dialog-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .goods-dialog-image {
+        width: min(190px, 100%);
+        max-height: 22vh;
+        margin: 0 auto;
+    }
+
+    .goods-dialog-copy h2 {
+        font-size: 20px;
     }
 
     .music,
@@ -2319,8 +2501,8 @@ html {
     }
 
     .top-music-grid {
-        grid-template-columns: 1fr;
-        gap: 18px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
     }
 
     .top-member-grid {
@@ -2675,43 +2857,63 @@ html {
     }
 
     .member-showcase .member-track {
-        min-height: 520px;
+        min-height: 0;
     }
 
     .member-showcase .member-card {
-        min-height: 520px;
-        padding: 10px 8px 20px;
-        grid-template-columns: 1fr;
+        min-height: 0;
+        padding: 10px 4px 20px;
+        grid-template-columns: minmax(88px, 0.8fr) minmax(0, 1.2fr);
         gap: 8px;
     }
 
     .member-flower-photo {
-        width: min(290px, 78vw);
-        height: min(290px, 78vw);
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1;
     }
 
     .member-profile {
-        width: min(430px, 92vw);
-        min-height: 210px;
-        margin: 0 auto;
-        padding: 18px 20px 16px;
+        width: 100%;
+        min-height: 0;
+        margin: 0;
+        padding: 14px 12px 30px;
     }
 
     .member-profile h2 {
-        font-size: 30px;
-        letter-spacing: 6px;
+        font-size: 24px;
+        letter-spacing: 3px;
+    }
+
+    .member-profile .member-role {
+        margin-bottom: 10px;
+        padding-bottom: 6px;
+        font-size: 12px;
+    }
+
+    .member-profile dl div {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 4px;
+        min-height: 24px;
+    }
+
+    .member-profile dt,
+    .member-profile dd {
+        font-size: 12px;
     }
 
     .member-profile dl {
         margin-bottom: 10px;
     }
 
-    .member-profile dl div {
-        min-height: 24px;
+    .member-message {
+        font-size: 11px;
     }
 
-    .member-message {
-        font-size: 13px;
+    .member-signature {
+        right: 10px;
+        bottom: 6px;
+        font-size: 24px;
     }
 
     .member-showcase .member-selector {
