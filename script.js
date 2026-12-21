@@ -133,76 +133,28 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    if (!reducedMotion.matches) {
-        document.querySelectorAll(".top-members, .concept-copy, .news-section").forEach((section) => {
-            const petalLayer = document.createElement("span");
-            petalLayer.className = "ambient-petals";
-            petalLayer.setAttribute("aria-hidden", "true");
+    const conceptSection = document.querySelector(".concept-copy");
 
-            const isMobile = window.matchMedia("(max-width: 600px)").matches;
-            const petalCount = isMobile ? 3 : 5;
+    if (!reducedMotion.matches && conceptSection) {
+        const petalLayer = document.createElement("span");
+        petalLayer.className = "ambient-petals";
+        petalLayer.setAttribute("aria-hidden", "true");
 
-            for (let index = 0; index < petalCount; index += 1) {
-                const petal = document.createElement("span");
-                petal.className = "ambient-petal";
-                petal.style.setProperty("--petal-left", `${8 + Math.random() * 84}%`);
-                petal.style.setProperty("--petal-top", `${8 + Math.random() * 84}%`);
-                petal.style.setProperty("--petal-size", `${isMobile ? 6 + Math.random() * 8 : 8 + Math.random() * 12}px`);
-                petal.style.setProperty("--petal-delay", `${-Math.random() * 8}s`);
-                petal.style.setProperty("--petal-duration", `${6 + Math.random() * 5}s`);
-                petalLayer.appendChild(petal);
-            }
-
-            section.appendChild(petalLayer);
-        });
-    }
-
-    let lastScrollPosition = window.scrollY;
-    let scrollParticleCooldown = 0;
-    const topMusicSection = document.querySelector(".top-music");
-
-    function createScrollPetal() {
-        if (reducedMotion.matches) return;
         const isMobile = window.matchMedia("(max-width: 600px)").matches;
-        const maxPetals = isMobile ? 4 : 10;
-        if (document.querySelectorAll(".scroll-petal").length >= maxPetals) return;
+        const petalCount = isMobile ? 3 : 5;
 
-        const petal = document.createElement("span");
-        petal.className = "scroll-petal";
-        petal.setAttribute("aria-hidden", "true");
-
-        const size = isMobile ? 5 + Math.random() * 7 : 7 + Math.random() * 9;
-        const startX = 5 + Math.random() * 90;
-        const drift = isMobile ? -45 + Math.random() * 90 : -80 + Math.random() * 160;
-        const duration = 2.8 + Math.random() * 2.2;
-        const rotation = 180 + Math.random() * 540;
-        const colorIndex = Math.floor(Math.random() * 4);
-
-        petal.style.setProperty("--petal-size", `${size}px`);
-        petal.style.setProperty("--petal-start-x", `${startX}vw`);
-        petal.style.setProperty("--petal-drift", `${drift}px`);
-        petal.style.setProperty("--petal-duration", `${duration}s`);
-        petal.style.setProperty("--petal-rotation", `${rotation}deg`);
-        petal.style.setProperty("--petal-color", ["#d8c9e8", "#eee1ef", "#c9bedf", "#f3d6df"][colorIndex]);
-
-        document.body.appendChild(petal);
-        petal.addEventListener("animationend", () => petal.remove(), { once: true });
-    }
-
-    window.addEventListener("scroll", () => {
-        const now = performance.now();
-        const scrollPosition = window.scrollY;
-        const movedDown = scrollPosition > lastScrollPosition;
-        const scrollDistance = Math.abs(scrollPosition - lastScrollPosition);
-        const hasPassedMusic = !topMusicSection
-            || scrollPosition >= topMusicSection.offsetTop + topMusicSection.offsetHeight;
-
-        if (hasPassedMusic && movedDown && scrollDistance >= 36 && now - scrollParticleCooldown >= 140) {
-            createScrollPetal();
-            scrollParticleCooldown = now;
-            lastScrollPosition = scrollPosition;
-        } else if (scrollDistance >= 36) {
-            lastScrollPosition = scrollPosition;
+        for (let index = 0; index < petalCount; index += 1) {
+            const petal = document.createElement("span");
+            petal.className = "ambient-petal";
+            petal.style.setProperty("--petal-left", `${8 + Math.random() * 84}%`);
+            petal.style.setProperty("--petal-top", `${4 + Math.random() * 18}%`);
+            petal.style.setProperty("--petal-size", `${isMobile ? 6 + Math.random() * 8 : 8 + Math.random() * 12}px`);
+            petal.style.setProperty("--petal-delay", `${-Math.random() * 8}s`);
+            petal.style.setProperty("--petal-duration", `${6 + Math.random() * 5}s`);
+            petal.style.setProperty("--petal-drift", `${-40 + Math.random() * 80}px`);
+            petalLayer.appendChild(petal);
         }
-    }, { passive: true });
+
+        conceptSection.appendChild(petalLayer);
+    }
 });
